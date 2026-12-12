@@ -16,6 +16,8 @@ if (chars < 1 || chars > 199) {
   throw new Error(`entry line is ${chars} characters, outside the 1-199 limit`);
 }
 
+// The character count uses spread syntax on purpose: the em dash in the line
+// is one character but three UTF-8 bytes, and a byte count would misjudge it.
 mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(DEST, LINE, "utf8");
 const out = statSync(DEST);
